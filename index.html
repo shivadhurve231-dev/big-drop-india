@@ -216,6 +216,17 @@ button.btn { width: 100%; cursor: pointer; }
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 }
 </style>
+<script>
+/* Visitor counter: GoatCounter (no cookies, no personal data). Set GC_CODE to the code from the GoatCounter signup. Empty means off. */
+var GC_CODE = '';
+if (GC_CODE) {
+  var gc = document.createElement('script');
+  gc.async = true;
+  gc.src = 'https://gc.zgo.at/count.js';
+  gc.setAttribute('data-goatcounter', 'https://' + GC_CODE + '.goatcounter.com/count');
+  document.head.appendChild(gc);
+}
+</script>
 </head>
 <body>
 <!-- DATA: the deals array. Refresh by rebuilding from deals.json (see REFRESH.md). The build fills the deals placeholder and the last-updated placeholder. -->
@@ -430,7 +441,9 @@ button.btn { width: 100%; cursor: pointer; }
     box.appendChild(el('p', 'dchecked', 'Last checked: ' + STAMP));
     var go = el('a', 'go', 'Open on ' + d.store);
     go.href = d.url; go.target = '_blank'; go.rel = 'noopener noreferrer';
+    go.setAttribute('data-goatcounter-click', 'buy-' + d.store.toLowerCase() + '-' + d.id);
     box.appendChild(go);
+    if (window.goatcounter && window.goatcounter.bind_events) window.goatcounter.bind_events();
     var sh = $('sheet');
     sh.hidden = false; sh.scrollTop = 0;
     document.body.style.overflow = 'hidden';
